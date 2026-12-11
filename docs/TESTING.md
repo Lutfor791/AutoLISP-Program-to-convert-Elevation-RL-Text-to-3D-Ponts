@@ -1,88 +1,55 @@
-# AutoCAD Verification Checklist
+# AutoCAD verification checklist — TextTo3DPoints
 
-The original `MTextTo3DPoints` command has been reviewed from its source, but not executed in AutoCAD as part of these documentation changes. Test on a **copy** of a drawing before using it in a project.
+The revised routine has been reviewed statically from the author's source. The author supplied a demonstration DWG; independent AutoCAD execution and geometry inspection have not been performed. Use a fresh copy for each test.
 
-## Prepare a controlled drawing
+## Mixed TEXT/MTEXT coordinate fixture
 
-Create MTEXT objects on the current tab with these representative values, at known insertion points:
+In a blank drawing, use World UCS and decimal units. Create these plain text labels with known insertion coordinates, using left-justified TEXT for the baseline. All except G are in Model space.
 
-| MTEXT | Expected behavior |
-| --- | --- |
-| `12.75` | Create a 3D point with Z = 12.75 |
-| `0` | Create a 3D point with Z = 0 |
-| `-3.50` | Create a 3D point with Z = -3.50 |
-| `ABC` | Skip; not a numerical elevation |
-| `RL 12.75` | Treat as unsupported unless preprocessing is implemented |
-| Empty or formatted/multiline MTEXT | Review parsing behavior; do not assume it is supported |
-
-For each numeric label, record its intended insertion X/Y and the resulting point X/Y/Z.
-
-## Test procedure
-
-1. Save a copy of the DWG and note its units and elevation datum.
-2. Load `Create3DPointsFromMovedMText.lsp` via `APPLOAD`.
-3. Run `MTextTo3DPoints` on the tab containing the controlled labels.
-4. Count newly created POINT entities and inspect their coordinates with `LIST` or the Properties palette.
-5. Confirm each point's X/Y matches the corresponding MTEXT insertion coordinates and its Z matches the parsed value.
-6. Confirm non-numeric labels do not create points.
-7. Confirm the original MTEXT was not altered.
-8. Check another drawing tab to confirm the command scans only the active tab.
-9. Restore the backup or undo before re-running: the routine does not deduplicate points.
-10. Record the AutoCAD version, input examples, actual point counts, discrepancies, and screenshots.
-
-## Production-quality considerations
-
-- A future version should offer selection-set processing rather than blindly processing all MTEXT.
-- It should report created/skipped counts and check the return value of `entmake`.
-- It should consider text formatting and decimal separators explicitly.
-- Input annotations must be spatially located at the intended elevation points.
-- Test any enhanced version separately before replacing the original script.
-
-## Reproducible coordinate fixture
-
-Use a new blank drawing in World UCS with decimal drawing units. These are synthetic coordinates, not survey observations. Create four separate plain MTEXT entities in Model space using the exact insertion points below (set the insertion point using Properties if necessary). Do not include any other MTEXT in this tab for the baseline run. Add the fifth label in a separate layout.
-
-| ID | Tab | MTEXT | Insertion X | Insertion Y | Insertion Z | Expected new POINT (WCS) |
+| ID | Entity | Label | Insertion X | Insertion Y | Insertion Z | Expected point |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| A | Model | 12.75 | 100 | 200 | 0 | (100, 200, 12.75) |
-| B | Model | 0 | 110 | 200 | 5 | (110, 200, 0) |
-| C | Model | -3.50 | 120 | 200 | 0 | (120, 200, -3.50) |
-| D | Model | ABC | 130 | 200 | 0 | None |
-| E | Separate layout | 99.00 | 140 | 200 | 0 | None during Model-space run |
+| A | TEXT | 12.75 | 100 | 200 | 0 | (100, 200, 12.75) |
+| B | MTEXT | 0 | 110 | 200 | 5 | (110, 200, 0) |
+| C | TEXT | -3.50 | 120 | 200 | 0 | (120, 200, -3.50) |
+| D | MTEXT | 25.10 | 130 | 200 | 0 | (130, 200, 25.10) |
+| E | TEXT | ABC | 140 | 200 | 0 | None |
+| F | MTEXT | ABC | 150 | 200 | 0 | None |
+| G | TEXT (separate layout) | 99.00 | 160 | 200 | 0 | None in Model run |
 
-Baseline acceptance criteria:
+Also add a LINE near the labels to verify that non-text objects are excluded.
 
-- Exactly three new POINT entities in Model space, at the listed coordinates; all four original MTEXT entities remain unchanged.
-- No new POINT in the separate layout.
-- Case B confirms that the output Z comes from the label rather than the original insertion Z.
-- Compare coordinates numerically in WCS (suggested tolerance: 0.000001 drawing units for this synthetic fixture).
-- On an independent copy, execute the command on a tab without MTEXT and confirm that no points are added.
-- On another independent copy, repeat the baseline command and record the duplicate-point behavior. Do not mistake this for a deduplication test that is expected to pass.
+## Tests
 
-### Enhanced version verification
+1. Load `Create3DPointsFromTexts.lsp` via APPLOAD and enter `TextTo3DPoints`.
+2. **All mode:** enter A in Model space. Expect four new points (A–D), with the count 4. Inspect XYZ in WCS using Properties or LIST; verify the original labels remain unchanged and G is excluded.
+3. **Manual selection:** on a fresh copy, press Enter at the mode prompt and individually select A and B; press Enter again. Expect two points and count 2.
+4. **Polygon selection:** on a fresh copy, choose default Select, use WP or CP to select a region containing C and D but no other numeric labels; press Enter. Expect two new points and count 2. Non-text objects should not be processed.
+5. **Invalid and empty selection:** select E and F alone; expect zero created points. On a fresh empty tab, test All mode and verify the no-objects message.
+6. **Whitespace:** test separate TEXT and MTEXT labels with leading/trailing spaces; check that plain numeric content is parsed.
+7. **Alignment:** separately test centered, right-justified, rotated TEXT and different MTEXT attachment settings. Compare the actual ActiveX InsertionPoint with the intended survey location; do not assume they coincide.
+8. **Repeat run:** on a copy, run twice and record duplicate point behavior. Deduplication is not implemented.
+9. Test unsupported formats (e.g., RL prefixes, formatted MTEXT, decimal commas, unit suffixes) and record actual parsing behavior. No promise is made that these formats are supported.
 
-For a candidate version that adds reporting, check that the baseline reports three created and one skipped, with the off-tab label excluded. Also check whitespace handling using a separate copy with plain numeric text surrounded by spaces. Record actual behavior rather than assuming formatted MTEXT, decimal commas or unit suffixes are accepted. If an entity creation failure can be safely reproduced, verify that it is not counted as successfully created.
+Suggested numeric tolerance for the synthetic fixture: 0.000001 drawing units. The expected count is successful POINT creation, not the number of selected labels; skipped items are not reported separately.
 
-Test the baseline and candidate separately using fresh copies of the same fixture. Do not replace the published routine until the candidate passes the intended checks.
+## Author's demonstration DWG
+
+The author describes `RL_Texts_MTexts.dwg` as a left-side set of red TEXT and white MTEXT annotations and a right-side result with both text types plus purple 3D points. The DWG is not yet uploaded to the repository. Point color is not assigned by this routine. Test on a copy and select only the intended source group, since the All option may include both groups.
 
 ## Test result record
 
-Copy the following into your local test notes or a GitHub issue, omitting sensitive drawing content.
-
 | Field | Actual result |
 | --- | --- |
-| Test date and tester | Not recorded |
-| AutoCAD version / operating system | Not recorded |
-| Tested commit SHA or branch | Not recorded |
-| Model-space point count before / after | Not recorded |
-| Coordinates A, B, C verified | Not recorded |
-| Invalid label D skipped | Not recorded |
-| Off-tab label E untouched | Not recorded |
-| Empty-tab behavior | Not recorded |
-| Repeat-run behavior | Not recorded |
-| Candidate created/skipped reporting (if applicable) | Not recorded |
-| Overall result and discrepancies | Not tested |
+| Date, tester and AutoCAD version | Not recorded |
+| Tested commit or branch | Not recorded |
+| All-mode count and XYZ | Not independently tested |
+| Individual selection | Not independently tested |
+| Polygon selection | Not independently tested |
+| Invalid/empty selection | Not independently tested |
+| Whitespace and justified labels | Not independently tested |
+| Repeat-run behavior | Not independently tested |
+| Overall result and discrepancies | Not independently tested |
 
-When reporting a problem, include the command output, a minimal synthetic example, expected versus actual behavior, and reproduction steps. Do not upload client drawings or confidential project data.
+Report actual results with minimal non-confidential examples, command output, and expected versus actual behavior.
 
-**Status:** The fixture and expected outcomes above are a proposed reproducible test procedure, not completed AutoCAD runtime tests or evidence of external adoption.
+The earlier MTEXT-only checklist is retained in Git history. To test the legacy command, use MTEXT labels only and load `Create3DPointsFromMovedMText.lsp`; it has no manual selection mode or successful point count.
