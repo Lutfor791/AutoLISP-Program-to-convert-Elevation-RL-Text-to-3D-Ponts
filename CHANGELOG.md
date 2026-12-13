@@ -10,6 +10,7 @@
 - Document the author's recorded Civil 3D 2025 demonstration: 120 points in each selection mode.
 - Prepare separate before/after DWGs and the approved captioned MP4; binary upload pending.
 - Retain the original MTEXT-only program and example.
+- Adopt the MIT License for both AutoLISP versions and their associated software documentation, with the author's explicit approval.
 
 Version number is documented here; no GitHub release or tag has been created. Independent coordinate verification remains pending.
 
