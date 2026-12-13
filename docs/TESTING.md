@@ -1,12 +1,16 @@
-# AutoCAD verification checklist — TextTo3DPoints
+# Verification checklist — TextTo3DPoints 2.0
 
-The revised routine has been reviewed statically from the author's source. The author supplied a demonstration DWG; independent AutoCAD execution and geometry inspection have not been performed. Use a fresh copy for each test.
+## Recorded demonstration
 
-## Mixed TEXT/MTEXT coordinate fixture
+The author's Civil 3D 2025 screen recording shows 120 points created in interactive selection mode and 120 points created in All mode after resetting the drawing. The approved 67-second video shows both command results and 3D inspection. These results are not independent runtime tests or proof of every XYZ coordinate.
 
-In a blank drawing, use World UCS and decimal units. Create these plain text labels with known insertion coordinates, using left-justified TEXT for the baseline. All except G are in Model space.
+Two author-supplied DWGs (without and with points) and the approved video are prepared for upload. The drawing files' binary format was identified, but their geometry has not been independently inspected.
 
-| ID | Entity | Label | Insertion X | Insertion Y | Insertion Z | Expected point |
+## Reproducible fixture
+
+Use a new drawing in World UCS with decimal drawing units. Create the following labels in Model space at known anchors, using left-justified TEXT for this baseline.
+
+| ID | Entity | Label | Anchor X | Anchor Y | Initial Z | Expected point |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | A | TEXT | 12.75 | 100 | 200 | 0 | (100, 200, 12.75) |
 | B | MTEXT | 0 | 110 | 200 | 5 | (110, 200, 0) |
@@ -14,42 +18,34 @@ In a blank drawing, use World UCS and decimal units. Create these plain text lab
 | D | MTEXT | 25.10 | 130 | 200 | 0 | (130, 200, 25.10) |
 | E | TEXT | ABC | 140 | 200 | 0 | None |
 | F | MTEXT | ABC | 150 | 200 | 0 | None |
-| G | TEXT (separate layout) | 99.00 | 160 | 200 | 0 | None in Model run |
+| G | TEXT in separate layout | 99.00 | 160 | 200 | 0 | None in Model run |
 
-Also add a LINE near the labels to verify that non-text objects are excluded.
+Add a LINE to verify that non-text entities are excluded.
 
-## Tests
+## Procedure
 
-1. Load `Create3DPointsFromTexts.lsp` via APPLOAD and enter `TextTo3DPoints`.
-2. **All mode:** enter A in Model space. Expect four new points (A–D), with the count 4. Inspect XYZ in WCS using Properties or LIST; verify the original labels remain unchanged and G is excluded.
-3. **Manual selection:** on a fresh copy, press Enter at the mode prompt and individually select A and B; press Enter again. Expect two points and count 2.
-4. **Polygon selection:** on a fresh copy, choose default Select, use WP or CP to select a region containing C and D but no other numeric labels; press Enter. Expect two new points and count 2. Non-text objects should not be processed.
-5. **Invalid and empty selection:** select E and F alone; expect zero created points. On a fresh empty tab, test All mode and verify the no-objects message.
-6. **Whitespace:** test separate TEXT and MTEXT labels with leading/trailing spaces; check that plain numeric content is parsed.
-7. **Alignment:** separately test centered, right-justified, rotated TEXT and different MTEXT attachment settings. Compare the actual ActiveX InsertionPoint with the intended survey location; do not assume they coincide.
-8. **Repeat run:** on a copy, run twice and record duplicate point behavior. Deduplication is not implemented.
-9. Test unsupported formats (e.g., RL prefixes, formatted MTEXT, decimal commas, unit suffixes) and record actual parsing behavior. No promise is made that these formats are supported.
+1. Load Create3DPointsFromTexts.lsp via APPLOAD and execute TextTo3DPoints on a fresh copy.
+2. All mode: enter A in Model space. Expect four successful creations (A–D), with G excluded. Confirm source labels remain unchanged and verify coordinates in WCS.
+3. Individual selection: on a fresh copy press Enter or S, pick A and B, then Enter. Expect two points.
+4. Polygon selection: on a fresh copy use WP or CP to select C and D only. Expect two points.
+5. Select invalid E/F alone; expect zero created points. Test the no-objects message on a clean tab.
+6. Test plain numeric labels with surrounding spaces.
+7. Test centered/right/top-left TEXT and MTEXT attachment settings. Verify output XY against TextAlignmentPoint for non-left-justified TEXT, and InsertionPoint for left-justified TEXT and MTEXT. Separately test aligned/fit TEXT, rotation and unusual justification: the intended survey anchor may differ from the property used.
+8. Repeat on a disposable copy to document duplicate behavior.
+9. Test formatted MTEXT, prefixes and suffixes and locale-dependent numeric formats separately; no support is promised.
+10. Use Properties or LIST to compare each output coordinate with its intended anchor and numeric RL. Suggested tolerance for synthetic coordinates: 0.000001 drawing units.
 
-Suggested numeric tolerance for the synthetic fixture: 0.000001 drawing units. The expected count is successful POINT creation, not the number of selected labels; skipped items are not reported separately.
+## Record
 
-## Author's demonstration DWG
-
-The author describes `RL_Texts_MTexts.dwg` as a left-side set of red TEXT and white MTEXT annotations and a right-side result with both text types plus purple 3D points. The DWG is not yet uploaded to the repository. Point color is not assigned by this routine. Test on a copy and select only the intended source group, since the All option may include both groups.
-
-## Test result record
-
-| Field | Actual result |
+| Item | Status |
 | --- | --- |
-| Date, tester and AutoCAD version | Not recorded |
-| Tested commit or branch | Not recorded |
-| All-mode count and XYZ | Not independently tested |
-| Individual selection | Not independently tested |
-| Polygon selection | Not independently tested |
-| Invalid/empty selection | Not independently tested |
-| Whitespace and justified labels | Not independently tested |
-| Repeat-run behavior | Not independently tested |
-| Overall result and discrepancies | Not independently tested |
+| Author demonstration: interactive mode | 120 points reported |
+| Author demonstration: All mode | 120 points reported |
+| Independent AutoCAD runtime execution | Pending |
+| Independent DWG geometry inspection | Pending |
+| Complete coordinate/justification verification | Pending |
+| Synthetic fixture and edge cases | Pending |
 
-Report actual results with minimal non-confidential examples, command output, and expected versus actual behavior.
+Report actual results with AutoCAD version, commit SHA, coordinates, counts, command output, and a minimal non-confidential example.
 
-The earlier MTEXT-only checklist is retained in Git history. To test the legacy command, use MTEXT labels only and load `Create3DPointsFromMovedMText.lsp`; it has no manual selection mode or successful point count.
+Legacy MTEXT-only routine and earlier testing documentation remain in Git history.
