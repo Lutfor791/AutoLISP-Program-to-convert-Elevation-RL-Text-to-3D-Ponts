@@ -24,16 +24,22 @@
         (setq e (ssname ss (setq i (1- i))))
         (setq obj (vlax-ename->vla-object e))
         
-        ;; Both AcDbText and AcDbMText support TextString and InsertionPoint
         (setq textStr (vlax-get-property obj 'TextString))
-        (setq insPt   (vlax-safearray->list (vlax-variant-value (vlax-get-property obj 'InsertionPoint))))
+        
+        ;; Use TextAlignmentPoint for justified TEXT (e.g., Top-Left), 
+        ;; and InsertionPoint for Left-justified TEXT or MTEXT
+        (if (and (= (vla-get-ObjectName obj) "AcDbText")
+                 (/= (vla-get-Alignment obj) 0))
+          (setq insPt (vlax-safearray->list (vlax-variant-value (vlax-get-property obj 'TextAlignmentPoint))))
+          (setq insPt (vlax-safearray->list (vlax-variant-value (vlax-get-property obj 'InsertionPoint))))
+        )
         
         ;; Convert string text value to real number for Z
         (setq zValue (distof (vl-string-trim " " textStr)))
         
         (if zValue
           (progn
-            ;; Combine XY of text insertion point with Z from string value
+            ;; Combine XY of the justification point with Z from string value
             (setq newPt (list (car insPt) (cadr insPt) zValue))
             
             ;; Create 3D POINT entity
