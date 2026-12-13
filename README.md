@@ -4,6 +4,8 @@ A practical AutoCAD utility that converts numeric TEXT and MTEXT elevation annot
 
 **Current version: 2.0 (December 2026).** Developed by Md. Lutfor Rahman.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ## Video demonstration
 
 The author's approved 67-second Full HD demonstration shows the input labels, interactive selection and All mode, and 3D orbit inspection in Autodesk Civil 3D 2025. AutoCAD reports **120 points created in each run**, on reset input. These are demonstration counts, not an independent coordinate-accuracy assessment.
@@ -55,4 +57,6 @@ Legacy CAD elevation recovery; survey point preparation; subsequent terrain surf
 
 Md. Lutfor Rahman — Senior GIS Specialist & Geospatial Analyst.
 
-No open-source license has yet been granted for this repository. Public visibility alone does not grant permission to redistribute or modify the code.
+Both AutoLISP source files (`Create3DPointsFromTexts.lsp` and `Create3DPointsFromMovedMText.lsp`) and their associated software documentation are distributed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Md. Lutfor Rahman. The sample DWG files and demonstration video are provided for illustration and are not included in this software license unless separately stated. Other proprietary programs are outside its scope.
