@@ -1,63 +1,58 @@
-# Elevation RL TEXT and MTEXT to AutoCAD 3D Points (AutoLISP)
+# Convert TEXT & MTEXT Elevation (RL) Labels to 3D Points — AutoLISP
 
-An AutoLISP utility that converts numeric elevation (Reduced Level, RL) labels stored as AutoCAD **TEXT or MTEXT** into **3D POINT entities**. Each new point uses the label's insertion X/Y coordinates and its parsed numerical value as Z.
+A practical AutoCAD utility that converts numeric TEXT and MTEXT elevation annotations into 3D POINT entities for terrain modelling, survey data preparation and CAD-to-GIS workflows.
 
-Useful for preparing legacy CAD elevation data for subsequent terrain modelling, contour generation and CAD-to-GIS workflows. The utility does not itself generate contours, a terrain surface or a GIS dataset.
+**Current version: 2.0 (December 2026).** Developed by Md. Lutfor Rahman.
 
-## Version 2.0 — proposed update
+## Video demonstration
 
-The author's revised routine adds support for TEXT alongside MTEXT, manual selection, whole-current-tab processing, trimming leading/trailing spaces, and a successful point count. The original routine is retained for compatibility.
+The author's approved 67-second Full HD demonstration shows the input labels, interactive selection and All mode, and 3D orbit inspection in Autodesk Civil 3D 2025. AutoCAD reports **120 points created in each run**, on reset input. These are demonstration counts, not an independent coordinate-accuracy assessment.
+
+The video file `TextTo3DPoints_Demo_Final.mp4` is prepared for upload. Once present in the repository root, it can be opened from the repository file list.
+
+## Files
 
 | File | Purpose |
 | --- | --- |
-| `Create3DPointsFromTexts.lsp` | Revised routine; command: `TextTo3DPoints` |
-| `Create3DPointsFromMovedMText.lsp` | Legacy MTEXT-only routine; command: `MTextTo3DPoints` |
-| `Moved_RL_Texts_and_3DPonts_wth_Grid.dwg` | Existing legacy example drawing |
-| `docs/TESTING.md` | Verification procedure and test result record |
-| `CHANGELOG.md` | Version history |
+| [Create3DPointsFromTexts.lsp](Create3DPointsFromTexts.lsp) | Current routine: `TextTo3DPoints` |
+| `RL_Texts_MTexts_without_3DPoints.dwg` | Input drawing, prepared for upload |
+| `RL_Texts_MTexts_with_3DPoints.dwg` | Output/reference drawing, prepared for upload |
+| `TextTo3DPoints_Demo_Final.mp4` | Approved video, prepared for upload |
+| [Create3DPointsFromMovedMText.lsp](Create3DPointsFromMovedMText.lsp) | Legacy MTEXT-only routine |
+| [Moved_RL_Texts_and_3DPonts_wth_Grid.dwg](Moved_RL_Texts_and_3DPonts_wth_Grid.dwg) | Legacy example drawing |
+| [docs/TESTING.md](docs/TESTING.md) | Verification checklist |
+| [CHANGELOG.md](CHANGELOG.md) | Version history |
 
-## Requirements
-
-- Compatible AutoCAD on Windows with AutoLISP and Visual LISP/ActiveX support.
-- Plain numeric TEXT and/or MTEXT labels positioned at the intended survey point X/Y locations.
-- Known drawing units, coordinate reference and elevation datum.
+The two revised DWGs and video are pending binary upload. Both DWGs use the AutoCAD 2007/2008/2009 DWG format.
 
 ## Installation and use
 
-1. Work on a copy of your DWG.
+1. Open a copy of an input drawing in compatible AutoCAD or Civil 3D on Windows (AutoLISP and ActiveX support required).
 2. Run `APPLOAD` and load `Create3DPointsFromTexts.lsp`.
-3. Enter `TextTo3DPoints` in the AutoCAD command line.
-4. At the prompt `Convert [Select objects/All in current tab] <Select>:`, choose one of the following:
-   - **A** (or **a**): process all TEXT and MTEXT objects in the current Model or Layout tab.
-   - **Enter** (default Select): select individual labels, or use standard AutoCAD selection methods such as window/crossing polygon (WP/CP); press Enter when selection is complete.
-5. The routine reads each selected label's insertion point and parses its trimmed text with `distof`. It creates a POINT for each successfully parsed elevation and reports the count of successful point creations.
-6. Verify output coordinates using Properties or `LIST` before using the points for terrain analysis.
+3. Enter `TextTo3DPoints`.
+4. At `Convert [Select objects/All in current tab] <Select>:`, press Enter or type S to select objects interactively (individual picks, window, crossing or standard polygon selection). Press Enter to finish. Alternatively, type A to process all TEXT and MTEXT entities in the active Model or Layout tab.
+5. The program parses the trimmed label with `distof`, uses `TextAlignmentPoint` for non-left-justified TEXT and `InsertionPoint` for left-justified TEXT and MTEXT, and creates a POINT using the resulting X/Y and numeric Z. It counts successful entity creation.
+6. Inspect the output coordinates using Properties or LIST and use 3D Orbit to inspect the elevation distribution.
 
-Example: a plain numeric TEXT or MTEXT label reading `12.75` at insertion coordinates (500, 600, 0) produces a point at (500, 600, 12.75).
+For example, a numeric label 12.75 at the intended anchor (500, 600) produces a point at (500, 600, 12.75).
 
-If point markers are difficult to see, adjust `PDMODE` and `PDSIZE`, then use `REGEN` as needed.
+In the demonstration, red labels are TEXT, white labels are MTEXT and purple points are generated 3D POINT entities. These colors are drawing conventions; the program does not explicitly set output color or layer. Adjust PDMODE and PDSIZE as needed for visibility.
 
-## Author's demonstration drawing
+## Important limitations
 
-The author provided a revised drawing named `RL_Texts_MTexts.dwg`. Its left-side example contains red TEXT and white MTEXT labels; the right-side example contains those label types together with purple 3D POINT entities. These colors are drawing conventions, not program-defined output colors. The program does not assign a purple layer or color.
+- All mode covers the active tab, not every layout in the drawing. Use manual selection to avoid unrelated numeric labels.
+- Confirm the alignment anchor represents the intended survey location. In particular, aligned/fit TEXT and unusual justification or MTEXT attachment settings warrant separate checks.
+- Parsing depends on distof and drawing conventions; formatted labels, prefixes, suffixes and locale-specific formats are not explicitly normalized.
+- Skipped labels and unsuccessful creations are not counted separately. The routine does not deduplicate points; repeat runs can add duplicates.
+- The command does not validate coordinate systems, vertical datum or survey accuracy, or generate surfaces, contours or GIS datasets directly.
+- Author-supplied execution footage confirms the demonstrated runs; independent AutoCAD execution, DWG geometry inspection and complete XYZ validation have not been performed.
 
-The revised DWG is not yet included in this repository. The description above is supplied by the author; the drawing geometry has not been independently inspected in AutoCAD.
+## Applications
 
-## Limitations and validation
+Legacy CAD elevation recovery; survey point preparation; subsequent terrain surface and contour generation; CAD-to-GIS elevation-data conversion.
 
-- All mode scans the current tab, not every tab of the DWG. Manual selection lets you restrict processing to intended labels.
-- Numeric non-elevation annotations may produce unwanted points. Use manual selection when necessary.
-- Output X/Y is the ActiveX InsertionPoint, not necessarily the visual alignment anchor of justified TEXT; verify non-left-justified TEXT, rotated labels and MTEXT attachment settings.
-- Formatting codes, prefixes, suffixes, multiline text, units and locale-specific decimal formats are not explicitly normalized. Parsing depends on `distof` and drawing conventions.
-- Only successful point creation is counted; skipped or failed objects are not reported separately.
-- The program does not modify the original labels, validate a coordinate reference system or elevation datum, deduplicate existing points or guarantee survey accuracy.
-- Repeated runs can create duplicate points.
-- The revised source was supplied by the author and reviewed statically; independent AutoCAD runtime testing has not been performed. See [testing](docs/TESTING.md).
+## Author and licensing
 
-## Intended applications
+Md. Lutfor Rahman — Senior GIS Specialist & Geospatial Analyst.
 
-- Preparing elevation point data from legacy CAD annotations
-- Supporting subsequent 3D terrain modelling and contour workflows
-- Preparing CAD-to-GIS elevation data for independent verification and conversion
-
-**Author:** Lutfor Rahman — Senior GIS Specialist | ArcGIS Mapping, Geodatabase & Web GIS.
+No open-source license has yet been granted for this repository. Public visibility alone does not grant permission to redistribute or modify the code.
