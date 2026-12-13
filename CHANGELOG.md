@@ -1,0 +1,19 @@
+# Changelog
+
+## 2.0 — 2026-12-13
+
+- Publish the author's updated `Create3DPointsFromTexts.lsp` and `TextTo3DPoints` command.
+- Convert both numeric TEXT and MTEXT labels to 3D POINT entities.
+- Offer interactive object selection (default/S) or All (A) in the current tab.
+- Use TextAlignmentPoint for non-left-justified TEXT and InsertionPoint for left-justified TEXT and MTEXT.
+- Trim surrounding spaces and count successful POINT creation.
+- Document the author's recorded Civil 3D 2025 demonstration: 120 points in each selection mode.
+- Prepare separate before/after DWGs and the approved captioned MP4; binary upload pending.
+- Retain the original MTEXT-only program and example.
+
+Version number is documented here; no GitHub release or tag has been created. Independent coordinate verification remains pending.
+
+## 1.0 — original routine
+
+- Convert numeric MTEXT in the current drawing tab with `MTextTo3DPoints`.
+- Preserve labels and use insertion X/Y and parsed elevation for the new point.
