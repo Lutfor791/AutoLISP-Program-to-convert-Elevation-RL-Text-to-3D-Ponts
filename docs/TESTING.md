@@ -4,7 +4,7 @@
 
 The author's Civil 3D 2025 screen recording shows 120 points created in interactive selection mode and 120 points created in All mode after resetting the drawing. The approved 67-second video shows both command results and 3D inspection. These results are not independent runtime tests or proof of every XYZ coordinate.
 
-Two author-supplied DWGs (without and with points) and the approved video are prepared for upload. The drawing files' binary format was identified, but their geometry has not been independently inspected.
+The repository includes the [input DWG without generated points](../RL_Texts_MTexts_without_3DPoints.dwg), the [reference DWG with generated points](../RL_Texts_MTexts_with_3DPoints.dwg), and the [approved demonstration video](../TextTo3DPoints_Demo_Final.mp4). Use a copy of the input DWG to reproduce the demonstration and compare with the reference drawing. The drawing files' binary format was identified, but their geometry has not been independently inspected.
 
 ## Reproducible fixture
 
