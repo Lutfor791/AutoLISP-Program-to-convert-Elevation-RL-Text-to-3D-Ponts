@@ -10,22 +10,24 @@ A practical AutoCAD utility that converts numeric TEXT and MTEXT elevation annot
 
 The author's approved 67-second Full HD demonstration shows the input labels, interactive selection and All mode, and 3D orbit inspection in Autodesk Civil 3D 2025. AutoCAD reports **120 points created in each run**, on reset input. These are demonstration counts, not an independent coordinate-accuracy assessment.
 
-The video file `TextTo3DPoints_Demo_Final.mp4` is prepared for upload. Once present in the repository root, it can be opened from the repository file list.
+**[Watch or download the demonstration video (MP4)](TextTo3DPoints_Demo_Final.mp4)**
+
+The demonstration is included in the repository. If the GitHub file viewer does not play it inline, use its download option and open it locally.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | [Create3DPointsFromTexts.lsp](Create3DPointsFromTexts.lsp) | Current routine: `TextTo3DPoints` |
-| `RL_Texts_MTexts_without_3DPoints.dwg` | Input drawing, prepared for upload |
-| `RL_Texts_MTexts_with_3DPoints.dwg` | Output/reference drawing, prepared for upload |
-| `TextTo3DPoints_Demo_Final.mp4` | Approved video, prepared for upload |
+| [RL_Texts_MTexts_without_3DPoints.dwg](RL_Texts_MTexts_without_3DPoints.dwg) | Input drawing (TEXT and MTEXT without generated points) |
+| [RL_Texts_MTexts_with_3DPoints.dwg](RL_Texts_MTexts_with_3DPoints.dwg) | Reference output drawing (TEXT, MTEXT and generated 3D points) |
+| [TextTo3DPoints_Demo_Final.mp4](TextTo3DPoints_Demo_Final.mp4) | Approved 67-second demonstration video |
 | [Create3DPointsFromMovedMText.lsp](Create3DPointsFromMovedMText.lsp) | Legacy MTEXT-only routine |
 | [Moved_RL_Texts_and_3DPonts_wth_Grid.dwg](Moved_RL_Texts_and_3DPonts_wth_Grid.dwg) | Legacy example drawing |
 | [docs/TESTING.md](docs/TESTING.md) | Verification checklist |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 
-The two revised DWGs and video are pending binary upload. Both DWGs use the AutoCAD 2007/2008/2009 DWG format.
+Both revised sample drawings and the video are included in the repository. Both revised DWGs use the AutoCAD 2007/2008/2009 DWG format. Start with the drawing without points, run the command on a copy, and compare the results with the reference output drawing.
 
 ## Installation and use
 
