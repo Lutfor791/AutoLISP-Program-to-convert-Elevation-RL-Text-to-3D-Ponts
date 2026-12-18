@@ -2,7 +2,7 @@
 
 A practical AutoCAD utility that converts numeric TEXT and MTEXT elevation annotations into 3D POINT entities for terrain modelling, survey data preparation and CAD-to-GIS workflows.
 
-**Current version: 2.0 (December 2026).** Developed by Md. Lutfor Rahman.
+**Current release: v2.0.1 (December 2026).** Maintenance update: the legacy MTEXT-only routine was renamed; both programs' functionality is unchanged. Developed by Md. Lutfor Rahman.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 

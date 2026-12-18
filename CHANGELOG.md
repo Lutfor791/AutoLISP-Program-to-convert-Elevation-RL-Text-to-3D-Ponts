@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased — 2026-12-18
+## 2.0.1 — 2026-12-18
 
-- Simplify the legacy MTEXT-only routine filename to `Create3DPointsFromMText.lsp` and update the README links and licensing reference. The source code and `MTextTo3DPoints` command are unchanged.
+- Simplify the legacy MTEXT-only routine filename to `Create3DPointsFromMText.lsp` and update the README links and licensing reference. Both source files and their AutoCAD commands are unchanged.
 
 ## 2.0 — 2026-12-13
 
