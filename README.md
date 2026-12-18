@@ -22,7 +22,7 @@ The demonstration is included in the repository. If the GitHub file viewer does 
 | [RL_Texts_MTexts_without_3DPoints.dwg](RL_Texts_MTexts_without_3DPoints.dwg) | Input drawing (TEXT and MTEXT without generated points) |
 | [RL_Texts_MTexts_with_3DPoints.dwg](RL_Texts_MTexts_with_3DPoints.dwg) | Reference output drawing (TEXT, MTEXT and generated 3D points) |
 | [TextTo3DPoints_Demo_Final.mp4](TextTo3DPoints_Demo_Final.mp4) | Approved 67-second demonstration video |
-| [Create3DPointsFromMovedMText.lsp](Create3DPointsFromMovedMText.lsp) | Legacy MTEXT-only routine |
+| [Create3DPointsFromMText.lsp](Create3DPointsFromMText.lsp) | Legacy MTEXT-only routine |
 | [Moved_RL_Texts_and_3DPonts_wth_Grid.dwg](Moved_RL_Texts_and_3DPonts_wth_Grid.dwg) | Legacy example drawing |
 | [docs/TESTING.md](docs/TESTING.md) | Verification checklist |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
@@ -59,6 +59,6 @@ Legacy CAD elevation recovery; survey point preparation; subsequent terrain surf
 
 Md. Lutfor Rahman — Senior GIS Specialist & Geospatial Analyst.
 
-Both AutoLISP source files (`Create3DPointsFromTexts.lsp` and `Create3DPointsFromMovedMText.lsp`) and their associated software documentation are distributed under the [MIT License](LICENSE).
+Both AutoLISP source files (`Create3DPointsFromTexts.lsp` and `Create3DPointsFromMText.lsp`) and their associated software documentation are distributed under the [MIT License](LICENSE).
 
 Copyright (c) 2026 Md. Lutfor Rahman. The sample DWG files and demonstration video are provided for illustration and are not included in this software license unless separately stated. Other proprietary programs are outside its scope.
