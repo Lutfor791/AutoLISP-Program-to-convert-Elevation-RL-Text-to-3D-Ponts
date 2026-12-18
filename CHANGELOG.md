@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 2026-12-18
+
+- Simplify the legacy MTEXT-only routine filename to `Create3DPointsFromMText.lsp` and update the README links and licensing reference. The source code and `MTextTo3DPoints` command are unchanged.
+
 ## 2.0 — 2026-12-13
 
 - Publish the author's updated `Create3DPointsFromTexts.lsp` and `TextTo3DPoints` command.
